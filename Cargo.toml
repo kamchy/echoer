@@ -1,0 +1,22 @@
+[package]
+name = "echoer"
+version = "0.1.0"
+description = "Echoes text written in one o below pane, but uppercased"
+authors = ["Kamila Chyla <230475+kamchy@users.noreply.github.com>"]
+license = "MIT"
+edition = "2024"
+
+[dependencies]
+color-eyre = "0.6.5"
+crossterm = "0.29.0"
+ratatui = {version = "0.30.2", features = ["palette"]}
+tui-input = { version = "*", features = ["crossterm"], default-features = false }
+
+
+
+# Read the optimization guideline for more details: https://ratatui.rs/recipes/apps/release-your-app/#optimizations
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
